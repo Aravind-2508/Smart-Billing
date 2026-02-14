@@ -1,0 +1,420 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Core Palette (Indigo/Deep Blue) */
+  --primary: #4f46e5;
+  /* Indigo 600 */
+  --primary-hover: #4338ca;
+  /* Indigo 700 */
+  --secondary: #8b5cf6;
+  /* Violet 500 */
+  --success: #10b981;
+  /* Emerald 500 */
+  --warning: #f59e0b;
+  /* Amber 500 */
+  --danger: #ef4444;
+  /* Red 500 */
+  --info: #3b82f6;
+  /* Blue 500 */
+
+  /* Neutral Scale */
+  --bg-light: #f8fafc;
+  /* Slate 50 */
+  --card-light: #ffffff;
+  --text-light-primary: #0f172a;
+  /* Slate 900 */
+  --text-light-secondary: #64748b;
+  /* Slate 500 */
+  --border-light: #e2e8f0;
+  /* Slate 200 */
+
+  /* Dark Mode Scale */
+  --bg-dark: #0f172a;
+  /* Slate 900 */
+  --card-dark: #1e293b;
+  /* Slate 800 */
+  --text-dark-primary: #f8fafc;
+  /* Slate 50 - Brighter White */
+  --text-dark-secondary: #cbd5e1;
+  /* Slate 300 - Much Lighter Gray */
+  --border-dark: #334155;
+  /* Slate 700 */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --transition-base: all 0.2s ease-in-out;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-light);
+  color: var(--text-light-primary);
+  /* transition: background-color 0.3s ease, color 0.3s ease; */
+}
+
+/* ===========================
+   THEME STYLES
+   =========================== */
+
+/* Light Theme (Default) */
+.theme-light {
+  background-color: var(--bg-light);
+  color: var(--text-light-primary);
+  --input-bg: #fff;
+  --input-border: var(--border-light);
+}
+
+/* Dark Theme */
+.theme-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-dark-primary);
+  --input-bg: #334155;
+  /* Lighter than card for contrast */
+  --input-border: var(--border-dark);
+}
+
+/* Dark Mode Bootstrap Overrides */
+.theme-dark .text-muted {
+  color: #94a3b8 !important;
+  /* Slate 400 */
+}
+
+.theme-dark .text-secondary {
+  color: #cbd5e1 !important;
+  /* Slate 300 */
+}
+
+.theme-dark .bg-light {
+  background-color: #334155 !important;
+  /* Slate 700 */
+  color: #f1f5f9 !important;
+}
+
+.theme-dark .bg-white {
+  background-color: var(--card-dark) !important;
+  color: var(--text-dark-primary) !important;
+}
+
+
+.theme-dark .border-bottom {
+  border-bottom-color: var(--border-dark) !important;
+}
+
+.theme-dark .border-light {
+  border-color: var(--border-dark) !important;
+}
+
+/* Improve primary text visibility in dark mode */
+.theme-dark .text-primary {
+  color: #818cf8 !important;
+  /* Indigo 400 - Brighter */
+}
+
+/* Sidebar Hover Fix */
+.theme-dark .sidebar-link:hover,
+.theme-dark .sidebar-link.active {
+  background-color: rgba(129, 140, 248, 0.1);
+  color: #818cf8 !important;
+}
+
+/* Fix gray backgrounds coming from bootstrap or utility classes */
+.theme-dark .bg-gray-100,
+.theme-dark .bg-light {
+  background-color: #334155 !important;
+  /* Slate 700 */
+  color: #f8fafc !important;
+}
+
+.theme-dark .bg-gray-200 {
+  background-color: #475569 !important;
+  /* Slate 600 */
+}
+
+/* ===========================
+   COMPONENTS
+   =========================== */
+
+/* Cards */
+.card {
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  /* Premium spacing */
+  background-color: var(--card-light);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-base);
+}
+
+.theme-dark .card {
+  background-color: var(--card-dark);
+  border-color: var(--border-dark);
+}
+
+/* Hover Effect for Interactive Cards */
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-light-primary);
+  /* Tighter heading for modern look */
+}
+
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3,
+.theme-dark h4,
+.theme-dark h5,
+.theme-dark h6 {
+  color: var(--text-dark-primary) !important;
+}
+
+.text-secondary {
+  color: var(--text-light-secondary) !important;
+}
+
+.theme-dark .text-secondary {
+  color: var(--text-dark-secondary) !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-secondary {
+  border-color: var(--border-light);
+  color: var(--text-light-primary);
+}
+
+.theme-dark .btn-outline-secondary {
+  border-color: var(--border-dark);
+  color: var(--text-dark-primary);
+}
+
+
+/* Inputs */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  border-color: var(--input-border);
+  background-color: var(--input-bg);
+  color: inherit;
+}
+
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+  border-color: var(--primary);
+}
+
+/* Base Table Styles (Light Mode) */
+.table {
+  color: inherit;
+  margin-bottom: 0;
+}
+
+.table> :not(caption)>*>* {
+  background-color: transparent;
+  color: inherit;
+  border-bottom-color: var(--border-light);
+  padding: 1rem 1.5rem;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Dark Mode Input & Select Overrides */
+.theme-dark .form-control,
+.theme-dark .form-select {
+  background-color: #334155 !important;
+  /* Slate 700 - Lighter than card */
+  border-color: #475569 !important;
+  /* Slate 600 */
+  color: #ffffff !important;
+  /* Pure White */
+}
+
+.theme-dark .form-control::placeholder {
+  color: #cbd5e1 !important;
+  /* Slate 300 - Bright Gray */
+  opacity: 1;
+}
+
+.theme-dark .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='white' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+.theme-dark option {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* Dark Mode Table Overrides */
+.theme-dark .table {
+  color: #e2e8f0 !important;
+  /* Slate 200 */
+}
+
+.theme-dark .table thead th {
+  color: #f8fafc !important;
+  /* Slate 50 - Bright White Header */
+  background-color: #334155 !important;
+  /* Slate 700 Header BG */
+  border-bottom-color: #475569 !important;
+}
+
+.theme-dark .table td {
+  color: #e2e8f0 !important;
+  border-bottom-color: #334155 !important;
+}
+
+.theme-dark .table .text-secondary {
+  color: #94a3b8 !important;
+  /* Slate 400 - Distinguishable but readable */
+}
+
+.theme-dark .table .text-muted {
+  color: #cbd5e1 !important;
+  /* Slate 300 - Much lighter for visibility */
+}
+
+/* Badges (Pills) */
+.badge {
+  padding: 0.5em 1em;
+  font-weight: 500;
+  border-radius: 9999px;
+  letter-spacing: 0.025em;
+}
+
+/* Stat Cards */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1));
+  transform: skewX(-20deg) translateX(50%);
+  transition: transform 0.5s;
+}
+
+.stat-card:hover::after {
+  transform: skewX(-20deg) translateX(-50%);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 260px;
+  background-color: var(--card-light);
+  border-right: 1px solid var(--border-light);
+  z-index: 1000;
+  padding: 1.5rem;
+  transition: var(--transition-base);
+}
+
+.theme-dark .sidebar {
+  background-color: var(--card-dark);
+  border-right: 1px solid var(--border-dark);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: var(--text-light-secondary);
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.theme-dark .sidebar-link {
+  color: var(--text-dark-secondary);
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+}
+
+.sidebar-link svg {
+  margin-right: 0.75rem;
+  font-size: 1.25rem;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+  margin-left: 260px;
+  /* Sidebar width */
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+}
